@@ -1,0 +1,26 @@
+name: Refresh Riverside
+on:
+  schedule:
+    - cron: '13,43 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['refresh.py', 'art/**', '.github/workflows/riverside.yml']
+permissions:
+  contents: write
+concurrency:
+  group: riverside-render
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v6
+      - name: Generate public profile images
+        run: python3 refresh.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Keep generated images on riverside-cards
+        shell: bash
+        run: bash publish.sh
