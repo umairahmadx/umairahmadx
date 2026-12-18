@@ -11,9 +11,9 @@
 <details>
 <summary>Build status, activity and languages</summary>
 
-<picture><source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/umairahmadx/umairahmadx/riverside-cards/cards/checks-small.svg"><img width="100%" alt="Latest GitHub Actions runs" src="https://raw.githubusercontent.com/umairahmadx/umairahmadx/riverside-cards/cards/checks.svg"></picture>
+<picture><source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/umairahmadx/umairahmadx/riverside-cards/cards/checks-small.svg"><img width="100%" alt="Build status for the latest default branch commits" src="https://raw.githubusercontent.com/umairahmadx/umairahmadx/riverside-cards/cards/checks.svg"></picture>
 
-[Dexor runs](https://github.com/umairahmadx/dexor/actions) · [Flash Share runs](https://github.com/umairahmadx/flashshare/actions) · [TelStorage runs](https://github.com/umairahmadx/telstorage/actions)
+[Dexor · main](https://github.com/umairahmadx/dexor/actions/workflows/ci.yml?query=branch%3Amain+event%3Apush) · [Flash Share · release](https://github.com/umairahmadx/flashshare/actions/workflows/android-apk.yml) · [TelStorage · main](https://github.com/umairahmadx/telstorage/actions/workflows/flutter_ci.yml?query=branch%3Amain+event%3Apush)
 
 <img width="49%" alt="Contributions by weekday" src="https://raw.githubusercontent.com/umairahmadx/umairahmadx/riverside-cards/cards/week.svg"> <img width="49%" alt="Public repositories by primary language" src="https://raw.githubusercontent.com/umairahmadx/umairahmadx/riverside-cards/cards/languages.svg">
 

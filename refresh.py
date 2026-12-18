@@ -10,7 +10,12 @@ from concurrent.futures import ThreadPoolExecutor
 
 ROOT=Path(__file__).parent
 OWNER="umairahmadx"
-APPS=["dexor","flashshare","telstorage"]
+BUILD_WORKFLOWS = {
+    "dexor": "ci.yml",
+    "flashshare": "android-apk.yml",
+    "telstorage": "flutter_ci.yml",
+}
+APPS = list(BUILD_WORKFLOWS)
 IST=ZoneInfo("Asia/Kolkata")
 
 def get(path):
@@ -57,19 +62,35 @@ def toolkit(keys):
         x+=gap+w
     return panel(880,59,b)
 
+def build_status(name, branch, sha, tag):
+    """Match the default branch tip, excluding PR checks and unrelated workflows."""
+    workflow = BUILD_WORKFLOWS[name]
+    path = f"repos/{OWNER}/{name}/actions/workflows/{workflow}/runs?head_sha={sha}"
+    runs = get(path)["workflow_runs"]
+    for run in runs:
+        if run["head_sha"] != sha or run["event"] not in ("push", "workflow_dispatch"):
+            continue
+        ref = run["head_branch"]
+        # Flash Share builds Android packages on version tags only.
+        if ref == branch or (name == "flashshare" and tag and ref == tag):
+            return run["conclusion"] or run["status"]
+    return "no build"
+
+
 def collect():
     repos=[]
+    branches={}
     for page in range(1,101):
         rows=get(f"users/{OWNER}/repos?per_page=100&page={page}&type=owner")
+        branches.update({r["name"]: r["default_branch"] for r in rows if r["name"] in APPS})
         repos.extend(r['language'] for r in rows if not r['private'] and r['name'].lower()!=OWNER)
         if len(rows)<100: break
     def app(name):
         base=f'repos/{OWNER}/{name}/'
         tag=get(base+'releases/latest')['tag_name'] if name in APPS[:2] else ''
-        runs=get(base+'actions/runs?per_page=1')['workflow_runs']
         commits=get(base+'commits?per_page=1')
         return dict(tag=tag,
-                    build=(runs[0]['conclusion'] or runs[0]['status']) if runs else 'unknown',
+                    build=build_status(name, branches[name], commits[0]['sha'], tag),
                     log=[[c['commit']['committer']['date'],c['commit']['message'].splitlines()[0],c['sha'][:7]] for c in commits])
     with ThreadPoolExecutor(max_workers=3) as pool:
         apps=dict(zip(APPS,pool.map(app,APPS)))
@@ -175,7 +196,7 @@ def changes(apps):
         b+=rect(25,y-10,10,10,[accent,lilac,hot][i],5)+label(48,y,name)+txt(172,y,cut(msg,62),16)+txt(851,y,stamp(d),14,MUTED,400,'end',True)
     return panel(880,158,b)
 def builds(apps):
-    b=label(22,31,'LATEST WORKFLOWS')
+    b=label(22,31,'DEFAULT BRANCH CI')
     for i,(name,v) in enumerate(apps.items()):
         x=204+i*222
         state=v['build']
@@ -193,7 +214,7 @@ def narrow_changes(apps):
             b+=txt(19,y+21+19*k,line,16)
     return panel(432,272,b)
 def narrow_builds(apps):
-    b=label(19,28,'LATEST WORKFLOWS')
+    b=label(19,28,'DEFAULT BRANCH CI')
     for i,(name,v) in enumerate(apps.items()):
         y=58+27*i
         state=v['build']
