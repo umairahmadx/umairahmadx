@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['refresh.py', 'art/**', '.github/workflows/riverside.yml']
+    paths: ['refresh.py', 'publish.sh', 'art/**', '.github/workflows/riverside.yml']
 permissions:
   contents: write
 concurrency:
@@ -13,14 +13,18 @@ concurrency:
   cancel-in-progress: false
 jobs:
   sync:
+    if: >-
+      github.repository == 'umairahmadx/umairahmadx' &&
+      github.ref == 'refs/heads/main' &&
+      contains(fromJSON('["push","schedule","workflow_dispatch"]'), github.event_name)
     runs-on: ubuntu-latest
     timeout-minutes: 6
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
       - name: Generate public profile images
         run: python3 refresh.py
         env:
           GITHUB_TOKEN: ${{ github.token }}
-      - name: Keep generated images on riverside-cards
+      - name: Keep generated images on umair-cards-update
         shell: bash
         run: bash publish.sh

@@ -1,6 +1,6 @@
 # Riverside
 
-The README loads artwork from the `riverside-cards` branch. GitHub Actions checks for changes at minutes 13 and 43 of every hour. It only publishes a commit when an image or the palette changes. A failed refresh leaves the previous set of cards in place. Scheduled runs can be delayed, and GitHub can pause the schedule after 60 days of repository inactivity. Use **Actions → Refresh Riverside → Run workflow** for a manual update.
+The README loads artwork from the `umair-cards-update` branch. GitHub Actions checks for changes at minutes 13 and 43 of every hour. It only publishes a commit when an image or the palette changes. A failed refresh leaves the previous set of cards in place. Scheduled runs can be delayed, and GitHub can pause the schedule after 60 days of repository inactivity. Use **Actions → Refresh Riverside → Run workflow** for a manual update.
 
 The artwork follows Varanasi time. Sunrise starts at 06:00, Dusk at 16:00 and Moonlight at 19:00. The next refresh changes the banner and cards. The GitHub profile picture, bio and pinned items are managed separately.
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-ref=refs/heads/riverside-cards
+ref=refs/heads/umair-cards-update
 parent=()
 if [[ -n "$(git ls-remote --heads origin "$ref")" ]]; then
   git fetch --no-tags --depth=1 origin "$ref"
